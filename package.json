@@ -1,0 +1,21 @@
+{
+  "name": "christmas-starlight-tree",
+  "private": true,
+  "version": "1.0.0",
+  "description": "微信移动端丝滑 3D 粒子流光圣诞树（支持三色调切换、星空爱心变身、合照星河与专属情书）",
+  "author": "我一枪不开 (l1hang)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "three": "^0.160.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.160.0",
+    "typescript": "^5.3.3",
+    "vite": "^4.5.5"
+  }
+}

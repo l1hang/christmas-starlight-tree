@@ -1,0 +1,524 @@
+:root {
+  --accent: #f5c25b;
+  --glass-bg: rgba(12, 16, 30, 0.48);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --text-main: rgba(255, 255, 255, 0.94);
+  --text-sub: rgba(255, 255, 255, 0.68);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(ellipse at 50% 42%, #131d3d 0%, #070d20 55%, #02040a 100%);
+  transition: background 1.2s ease;
+}
+
+#scene-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+#scene-root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ================= 仪式感启幕页 ================= */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 45%, rgba(18, 25, 52, 0.72), rgba(3, 6, 16, 0.94));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+.intro-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 194, 91, 0.25) 0%, rgba(245, 194, 91, 0) 70%);
+  filter: blur(20px);
+  pointer-events: none;
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.intro-content {
+  position: relative;
+  text-align: center;
+  max-width: 340px;
+}
+
+.intro-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 2.6px;
+  color: var(--accent);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  margin-bottom: 18px;
+}
+
+.intro-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 24px rgba(255, 232, 163, 0.35);
+}
+
+.intro-subtitle {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-sub);
+  margin-bottom: 34px;
+}
+
+.start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 236, 179, 0.55);
+  background: linear-gradient(135deg, rgba(255, 224, 138, 0.28), rgba(245, 184, 65, 0.16));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(245, 194, 91, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.start-btn:active {
+  transform: scale(0.96);
+}
+
+.start-star {
+  color: var(--accent);
+  font-size: 18px;
+  animation: spinSlow 6s linear infinite;
+}
+
+.intro-tip {
+  margin-top: 22px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ================= 顶部与底部毛玻璃 HUD ================= */
+.hud-top,
+.hud-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hud-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.hud-top {
+  top: 0;
+  padding: calc(16px + env(safe-area-inset-top)) 18px 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title-group {
+  pointer-events: none;
+}
+
+.hud-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.hud-subtitle {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-sub);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+.icon-btn {
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.music-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+.music-bars i {
+  display: block;
+  width: 2.5px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: height 0.2s ease;
+}
+
+.icon-btn.playing .music-bars i:nth-child(1) {
+  animation: eqBar 0.8s ease-in-out infinite;
+}
+.icon-btn.playing .music-bars i:nth-child(2) {
+  animation: eqBar 0.65s ease-in-out 0.15s infinite;
+}
+.icon-btn.playing .music-bars i:nth-child(3) {
+  animation: eqBar 0.9s ease-in-out 0.3s infinite;
+}
+
+.hud-bottom {
+  bottom: 0;
+  padding: 10px 14px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.control-row {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.segmented {
+  flex: 1;
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.seg-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.seg-btn.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.letter-btn {
+  border: 1px solid rgba(255, 224, 138, 0.38);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 11px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, border-color 0.25s ease;
+}
+
+.letter-btn:active {
+  transform: scale(0.95);
+}
+
+.theme-row {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(10, 14, 28, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-sub);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-pill.active {
+  color: #fff;
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dot-gold {
+  background: linear-gradient(135deg, #fff1b8, #e89d2c);
+}
+.dot-aurora {
+  background: linear-gradient(135deg, #7ee8fa, #f99bd5);
+}
+.dot-emerald {
+  background: linear-gradient(135deg, #4ade80, #0ea572);
+}
+
+/* ================= 轻提示 Toast ================= */
+.toast {
+  position: fixed;
+  top: calc(74px + env(safe-area-inset-top));
+  left: 50%;
+  transform: translate(-50%, -8px);
+  z-index: 25;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(12, 16, 30, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ================= 情书与合照弹窗 ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(3, 6, 16, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(160deg, rgba(24, 28, 48, 0.92), rgba(10, 14, 28, 0.96));
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.35s ease;
+}
+
+.modal-backdrop.open .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.letter-card {
+  padding: 26px 24px 24px;
+  max-height: 78vh;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+
+.letter-stamp {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.letter-heading {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.letter-body {
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: pre-wrap;
+  min-height: 130px;
+}
+
+.letter-sign {
+  margin-top: 22px;
+  text-align: right;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--accent);
+  white-space: pre-line;
+}
+
+/* 拍立得合照放大卡片 */
+.photo-card {
+  padding: 16px;
+  max-width: 340px;
+}
+
+.polaroid-frame {
+  background: #fdfbf7;
+  padding: 12px 12px 18px;
+  border-radius: 12px;
+  color: #24262e;
+}
+
+.polaroid-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #141826;
+}
+
+.polaroid-meta {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.polaroid-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f232e;
+}
+
+.polaroid-date {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #717684;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}

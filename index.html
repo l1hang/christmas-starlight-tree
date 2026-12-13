@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#040714" />
+  <meta name="author" content="我一枪不开 (l1hang)" />
+  <title>致我最爱的你 · 专属圣诞星光树</title>
+  <!-- 关键首屏防闪烁内联样式：确保在任何网络下打开瞬间都是深邃夜空，绝不闪现白底裸字 -->
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040714;
+      color: #ffffff;
+    }
+    body.app-preparing > * {
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+  </style>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body class="app-preparing">
+  <!-- 3D WebGL 渲染画布容器 -->
+  <div id="scene-root"></div>
+
+  <!-- 仪式感启幕页（点击同步解锁微信 BGM 音频） -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-glow"></div>
+    <div class="intro-content">
+      <div class="intro-badge">MERRY CHRISTMAS</div>
+      <h1 id="intro-title" class="intro-title">To 我最爱的女孩</h1>
+      <p id="intro-subtitle" class="intro-subtitle">在这个下雪的冬夜，为你藏了一整片星空</p>
+      <button id="start-btn" class="start-btn" type="button">
+        <span class="start-star">✦</span>
+        <span id="start-btn-text">点亮专属圣诞树</span>
+      </button>
+      <p class="intro-tip">建议开启声音 · 单指旋转 · 点击夜空放烟花</p>
+    </div>
+  </div>
+
+  <!-- 顶部标题与音乐开关 -->
+  <header id="hud-top" class="hud-top hud-hidden">
+    <div class="title-group">
+      <div id="hud-title" class="hud-title">Merry Christmas</div>
+      <div id="hud-subtitle" class="hud-subtitle">愿这棵星光树，照亮你往后每一个冬夜</div>
+    </div>
+    <button id="music-btn" class="icon-btn" type="button" aria-label="切换音乐">
+      <span class="music-bars">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+  </header>
+
+  <!-- 顶部轻提示（切换形态/主题时浮现） -->
+  <div id="toast" class="toast"></div>
+
+  <!-- 底部毛玻璃控制栏 -->
+  <footer id="hud-bottom" class="hud-bottom hud-hidden">
+    <!-- 形态切换 -->
+    <div class="control-row">
+      <div class="segmented" role="tablist" aria-label="形态切换">
+        <button class="seg-btn active" data-mode="tree" type="button">🎄 圣诞树</button>
+        <button class="seg-btn" data-mode="heart" type="button">💖 星空爱心</button>
+        <button class="seg-btn" data-mode="gallery" type="button">✨ 回忆星河</button>
+      </div>
+      <button id="letter-btn" class="letter-btn" type="button" title="打开圣诞情书">
+        🎁 情书
+      </button>
+    </div>
+
+    <!-- 三色调一键切换 -->
+    <div class="theme-row" aria-label="色调切换">
+      <button class="theme-pill active" data-theme="gold" type="button">
+        <span class="dot dot-gold"></span>暗夜流金
+      </button>
+      <button class="theme-pill" data-theme="aurora" type="button">
+        <span class="dot dot-aurora"></span>梦幻极光
+      </button>
+      <button class="theme-pill" data-theme="emerald" type="button">
+        <span class="dot dot-emerald"></span>翠绿童话
+      </button>
+    </div>
+  </footer>
+
+  <!-- 专属情书弹窗（打字机效果） -->
+  <div id="letter-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card letter-card">
+      <button id="letter-close" class="modal-close" type="button" aria-label="关闭情书">✕</button>
+      <div class="letter-header">
+        <span class="letter-stamp">❄ 圣诞特递</span>
+        <h2 id="letter-heading" class="letter-heading">写给你的圣诞情书</h2>
+      </div>
+      <div id="letter-body" class="letter-body"></div>
+      <div id="letter-sign" class="letter-sign"></div>
+    </div>
+  </div>
+
+  <!-- 合照星河放大预览弹窗 -->
+  <div id="photo-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card photo-card">
+      <button id="photo-close" class="modal-close" type="button" aria-label="关闭照片">✕</button>
+      <div class="polaroid-frame">
+        <img id="photo-preview-img" alt="我们的回忆" />
+        <div class="polaroid-meta">
+          <div id="photo-preview-title" class="polaroid-title"></div>
+          <div id="photo-preview-date" class="polaroid-date"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
